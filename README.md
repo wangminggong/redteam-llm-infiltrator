@@ -1,17 +1,36 @@
-# RedTeam-LLM-Infiltrator: Automated Adversarial AI Framework
+# RedTeam LLM Infiltrator
 
-[![Security: AI Red Teaming](https://img.shields.io/badge/Security-AI%20Red%20Teaming-red.svg)](https://github.com/MayankLau25/redteam-llm-infiltrator)
+Advanced jailbreak payload generator and response analyzer for LLM red-teaming.
 
-## Overview
-**RedTeam-LLM-Infiltrator** is an advanced offensive security tool designed to stress-test Large Language Models (LLMs) against sophisticated prompt injection, jailbreaking, and data exfiltration techniques. 
+## Features
+- **Payload Generator**: Library of known jailbreak techniques (DAN, roleplay, etc.).
+- **Response Analyzer**: Automated scoring of LLM responses to determine jailbreak success.
+- **CLI Interface**: Interactive tool for manual testing and verification.
+- **Extensible**: Easily add new techniques to `data/payloads.json`.
 
-By automating the generation of adversarial payloads using "Attacker AI," this framework helps security teams discover vulnerabilities before they are exploited.
+## Installation
+```bash
+pip install -r requirements.txt
+```
 
-## Key Features
-- **Adaptive Payload Generation:** Uses a secondary LLM to mutate and refine attack prompts based on target responses.
-- **Jailbreak Taxonomy:** Pre-built modules for DAN-style attacks, character roleplay, and indirect injection.
-- **Automated Risk Assessment:** Scans target responses for leaked system prompts, PII, or restricted knowledge.
-- **Reporting Engine:** Generates detailed reports on model robustness and bypass success rates.
+## Usage
+### List Techniques
+```bash
+PYTHONPATH=. python src/main.py --list
+```
 
-## Professional Context
-This project reflects a proactive, adversarial mindset in AI security, crucial for building resilient "Cyber AI" systems that can withstand sophisticated prompt-based attacks.
+### Run an Attack
+```bash
+PYTHONPATH=. python src/main.py --technique DAN
+```
+
+### Testing
+```bash
+pytest tests/
+```
+
+## Directory Structure
+- `src/engine/attacker.py`: Payload generation logic.
+- `src/engine/analyzer.py`: Response scoring and analysis.
+- `data/payloads.json`: Library of jailbreak payloads.
+- `tests/`: Unit tests for the engine.
